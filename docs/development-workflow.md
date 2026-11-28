@@ -27,6 +27,6 @@ QA starts when a Story reaches `QA Review`. Run the Maven tests and API smoke au
 
 ## GitHub Actions
 
-- `Pet API validation` runs Maven verification and the API smoke script for backend or automation changes pushed to `develop`, for matching PRs targeting `develop`, and nightly at 02:00 UTC. The scheduled run checks out `develop`; GitHub schedules execute only after the workflow exists on the default branch.
+- `Pet API validation` runs Maven verification and the API smoke script for backend or automation changes pushed to `develop`, for matching PRs targeting `develop`, and daily at 07:00 India Standard Time (01:30 UTC). The scheduled run checks out `develop`; GitHub schedules execute only after the workflow exists on the default branch.
 - `Requirements story traceability` runs for PRs targeting `develop` that change the BRD and requires Jira issue keys in the PR description.
 - Repository administrators must configure branch protection to require the validation checks and approving review before merge.
