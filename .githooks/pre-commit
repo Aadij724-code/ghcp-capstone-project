@@ -9,4 +9,8 @@ case "$branch" in
     ;;
 esac
 
+if git diff --cached --name-only -- docs/business-requirements.md | grep -q .; then
+  echo "Business requirements changed. Reconcile the BRD with Jira using the Pet Store Business Analyst before opening a PR." >&2
+fi
+
 exit 0

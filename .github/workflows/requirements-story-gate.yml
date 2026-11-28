@@ -1,0 +1,33 @@
+name: Requirements story traceability
+
+on:
+  pull_request:
+    branches:
+      - develop
+    paths:
+      - "docs/business-requirements.md"
+
+permissions:
+  pull-requests: read
+
+jobs:
+  jira-story-reference:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require a Jira story reference
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = context.payload.pull_request?.body ?? "";
+            const storyKeys = [...new Set(body.match(/\b[A-Z][A-Z0-9]+-\d+\b/g) ?? [])];
+
+            if (storyKeys.length === 0) {
+              core.setFailed(
+                "The business requirements changed. Run the Pet Store Business Analyst, create or update the Jira stories, and include their issue keys in the PR description."
+              );
+              return;
+            }
+
+            core.info(
+              `Jira reference(s) found: ${storyKeys.join(", ")}. Confirm they exist and cover the changed requirements.`
+            );

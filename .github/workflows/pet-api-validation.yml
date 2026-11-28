@@ -1,0 +1,92 @@
+name: Pet API validation
+
+on:
+  push:
+    branches:
+      - develop
+    paths:
+      - "backend/**"
+      - "testautomation/**"
+      - ".github/workflows/pet-api-validation.yml"
+  pull_request:
+    branches:
+      - develop
+    paths:
+      - "backend/**"
+      - "testautomation/**"
+      - ".github/workflows/pet-api-validation.yml"
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'schedule' && 'develop' || github.ref }}
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+
+      - name: Run Maven verification
+        run: mvn -B verify
+        working-directory: backend
+
+      - name: Start API and run smoke automation
+        shell: pwsh
+        run: |
+          $jar = Get-ChildItem "backend\target" -Filter "pet-store-*.jar" |
+            Where-Object { $_.Name -notlike "*.original" } |
+            Select-Object -First 1
+          if ($null -eq $jar) {
+            throw "Packaged Pet Store JAR was not found."
+          }
+
+          $stdout = Join-Path $env:RUNNER_TEMP "pet-store-api.stdout.log"
+          $stderr = Join-Path $env:RUNNER_TEMP "pet-store-api.stderr.log"
+          $server = Start-Process -FilePath "java" `
+            -ArgumentList @("-jar", $jar.FullName) `
+            -WorkingDirectory "backend" `
+            -PassThru `
+            -RedirectStandardOutput $stdout `
+            -RedirectStandardError $stderr
+
+          try {
+            $ready = $false
+            for ($attempt = 0; $attempt -lt 30; $attempt++) {
+              if ($server.HasExited) {
+                Get-Content $stdout, $stderr -ErrorAction SilentlyContinue
+                throw "Pet Store API exited before becoming ready."
+              }
+
+              try {
+                $null = Invoke-RestMethod -Uri "http://localhost:8080/api/pets" -TimeoutSec 1
+                $ready = $true
+                break
+              } catch {
+                Start-Sleep -Seconds 1
+              }
+            }
+
+            if (-not $ready) {
+              Get-Content $stdout, $stderr -ErrorAction SilentlyContinue
+              throw "Pet Store API did not become ready within 60 seconds."
+            }
+
+            & ".\testautomation\pet-api-smoke.ps1" -BaseUrl "http://localhost:8080"
+          } finally {
+            if (-not $server.HasExited) {
+              Stop-Process -Id $server.Id -Force
+            }
+          }
