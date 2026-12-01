@@ -1,0 +1,16 @@
+#!/bin/sh
+
+branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null || true)
+
+case "$branch" in
+  main|develop)
+    echo "Direct commits to '$branch' are blocked. Create a personal branch and open a pull request." >&2
+    exit 1
+    ;;
+esac
+
+if git diff --cached --name-only -- docs/business-requirements.md | grep -q .; then
+  echo "Business requirements changed. Reconcile the BRD with Jira using the Pet Store Business Analyst before opening a PR." >&2
+fi
+
+exit 0
