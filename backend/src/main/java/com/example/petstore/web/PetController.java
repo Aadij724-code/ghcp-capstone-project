@@ -6,6 +6,7 @@ import com.example.petstore.service.PetStoreService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -27,6 +28,12 @@ public class PetController {
     @GetMapping
     public List<Pet> findAll() {
         return petStoreService.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public Pet findById(@PathVariable long id) {
+        return petStoreService.findById(id)
+                .orElseThrow(() -> new PetNotFoundException(id));
     }
 
     @PostMapping
