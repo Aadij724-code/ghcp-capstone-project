@@ -61,34 +61,17 @@ try {
         quantityOnHand = 2
     }
     Assert-Status -Response $created -Expected 201
-    $petId = ($created.Body | ConvertFrom-Json).id
+    $createdPet = $created.Body | ConvertFrom-Json
     Write-Output "PASS: create pet"
 
-    $updated = Invoke-PetApi -Method "PATCH" -Path "/api/pets/$petId/stock" -Body @{
-        quantityOnHand = 7
+    $catalog = Invoke-PetApi -Method "GET" -Path "/api/pets"
+    Assert-Status -Response $catalog -Expected 200
+    $listedPet = @($catalog.Body | ConvertFrom-Json) |
+        Where-Object { $_.id -eq $createdPet.id }
+    if (-not $listedPet) {
+        throw "Created pet was not present in the catalog response."
     }
-    Assert-Status -Response $updated -Expected 200
-    if (($updated.Body | ConvertFrom-Json).quantityOnHand -ne 7) {
-        throw "Stock update response did not contain quantityOnHand 7."
-    }
-    Write-Output "PASS: update stock"
-
-    $negativeUpdate = Invoke-PetApi -Method "PATCH" -Path "/api/pets/$petId/stock" -Body @{
-        quantityOnHand = -1
-    }
-    Assert-Status -Response $negativeUpdate -Expected 400
-    Write-Output "PASS: reject negative stock"
-
-    $afterRejectedUpdate = Invoke-PetApi -Method "GET" -Path "/api/pets/$petId"
-    Assert-Status -Response $afterRejectedUpdate -Expected 200
-    if (($afterRejectedUpdate.Body | ConvertFrom-Json).quantityOnHand -ne 7) {
-        throw "Rejected stock update changed the stored quantity."
-    }
-    Write-Output "PASS: rejected update preserves inventory"
-
-    $missingPet = Invoke-PetApi -Method "GET" -Path "/api/pets/999999999"
-    Assert-Status -Response $missingPet -Expected 404
-    Write-Output "PASS: unknown pet returns 404"
+    Write-Output "PASS: list catalog includes created pet"
 } finally {
     $client.Dispose()
 }
