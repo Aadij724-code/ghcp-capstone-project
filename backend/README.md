@@ -34,15 +34,8 @@ powershell -ExecutionPolicy Bypass -File ..\testautomation\pet-api-smoke.ps1
 | Method | Path | Purpose |
 |---|---|---|
 | `GET` | `/api/pets` | List seeded and newly created pets |
-| `GET` | `/api/pets/{id}` | Get one pet |
 | `POST` | `/api/pets` | Register a pet |
-| `PATCH` | `/api/pets/{id}/stock` | Replace a pet's stock quantity |
 
-Example:
+The `POST /api/pets` response still returns `Location: /api/pets/{id}`. Retrieval by that URI is not currently implemented and remains in the Jira backlog.
 
-```powershell
-Invoke-RestMethod -Method Patch -Uri http://localhost:8080/api/pets/1/stock `
-  -ContentType 'application/json' -Body '{"quantityOnHand":5}'
-```
-
-Invalid input returns `400 Bad Request`; an unknown pet ID returns `404 Not Found`.
+Invalid input returns `400 Bad Request`.

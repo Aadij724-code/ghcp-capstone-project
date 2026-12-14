@@ -6,7 +6,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.Comparator;
 import java.util.List;
-import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.atomic.AtomicLong;
@@ -28,27 +27,10 @@ public class PetStoreService {
                 .toList();
     }
 
-    public Optional<Pet> findById(long id) {
-        return Optional.ofNullable(pets.get(id));
-    }
-
     public Pet create(CreatePetRequest request) {
         long id = nextId.incrementAndGet();
         Pet pet = new Pet(id, request.name(), request.species(), request.breed(), request.quantityOnHand());
         pets.put(id, pet);
         return pet;
-    }
-
-    public Optional<Pet> updateStock(long id, int quantityOnHand) {
-        return Optional.ofNullable(pets.computeIfPresent(
-                id,
-                (petId, current) -> new Pet(
-                        current.id(),
-                        current.name(),
-                        current.species(),
-                        current.breed(),
-                        quantityOnHand
-                )
-        ));
     }
 }

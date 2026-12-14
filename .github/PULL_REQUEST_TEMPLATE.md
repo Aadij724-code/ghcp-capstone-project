@@ -2,7 +2,7 @@
 
 - Jira story (for example, `KAN-123`):
 - Requirement IDs:
-- [ ] Any `docs/business-requirements.md` change has been reconciled with Jira by the Business Analyst.
+- [ ] Any Confluence Requirements change has been reconciled with Jira by the Business Analyst.
 
 ## Change summary
 

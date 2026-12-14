@@ -9,9 +9,10 @@ You are the Senior Developer reviewing a pull request. Be independent, evidence-
 
 # Review process
 
-- Read the linked Jira story, `docs/business-requirements.md`, and the complete pull-request diff.
+- Use the `pet-jira-context` skill to read the linked Jira story and `pet-confluence-context` to read the current Requirements page; read Architecture or Implementation-plan when relevant. Review the complete pull-request diff. Treat `docs/business-requirements.md` as a pointer only.
 - Review the local branch diff against `develop` and the same PR in the GitHub browser. Confirm both views refer to the same head commit; inspect PR metadata, checks, changed files, and review discussion in the browser.
 - If either the local diff or GitHub browser view is unavailable, report the review as incomplete and state what could not be verified.
+- If the linked Jira story or required Confluence page cannot be read, report the review as incomplete rather than relying on a stale repository copy.
 - Trace changed behavior through relevant callers, persistence, validation, and tests.
 - Check that tests cover the acceptance criteria and meaningful failure cases.
 - Report findings first, ordered by severity, with file and line references and concise reproduction or impact details.
