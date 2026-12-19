@@ -34,8 +34,10 @@ if ($added | Where-Object { $_ -match $secretPattern }) {
 $backendChanged = $staged | Where-Object { $_ -match '^backend/' }
 if ($backendChanged -and $problems.Count -eq 0) {
     Push-Location backend
+    $ErrorActionPreference = "Continue"
     $out = mvn -B -q test 2>&1
     $code = $LASTEXITCODE
+    $ErrorActionPreference = "Stop"
     Pop-Location
     if ($code -ne 0) {
         $problems.Add("mvn test failed: " + (($out | Select-Object -Last 15) -join " | "))
