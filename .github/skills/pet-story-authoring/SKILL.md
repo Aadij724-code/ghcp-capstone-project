@@ -17,7 +17,7 @@ description: Create traceable Jira stories from the pet-store BRD with testable 
    - labels that reflect the actual workstream.
 7. Set issue type to Story and write a complete description. Assign a project-valid priority with a rationale; use the neutral/default priority when no urgency is specified. Set severity only when the project configures it for Stories and a supported value is clear.
 8. Use `backend`, `frontend`, and `testautomation` as workstream labels. Use `QA` for a QA-owned automation story.
-9. Leave new stories in the backlog/To Do state. Link dependencies where supported.
+9. Leave new stories in the backlog/To Do state. Link dependencies where supported. Apply `pet-jira-practices` (assignee, ETA, links); give stories distinct priorities when the user or Requirements imply an implementation order, so the orchestrator can pick the next story by priority.
 10. Reread the final Jira records and confirm issue type, summary, description, priority, severity when applicable, labels, dependencies, and status. Report unresolved assumptions.
 
 Before editing the Confluence Requirements page, fetch its current full content, check space guidance, read the HTML format guide, and use the latest snapshot token. Verify the page after the update. If the Atlassian MCP or required page is unavailable, stop and report the gap; do not fall back to a stale repository copy or another site.

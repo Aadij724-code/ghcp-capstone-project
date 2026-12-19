@@ -58,7 +58,8 @@ jobs:
               }
 
               try {
-                $null = Invoke-RestMethod -Uri "http://localhost:8080/api/pets" -TimeoutSec 1
+                # Any HTTP response (even 404) means the server is up.
+                $null = Invoke-WebRequest -Uri "http://localhost:8080/api/pets" -TimeoutSec 1 -SkipHttpErrorCheck
                 $ready = $true
                 break
               } catch {

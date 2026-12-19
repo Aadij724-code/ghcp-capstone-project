@@ -8,8 +8,8 @@
 - Never commit credentials, secrets, or real personal data.
 - Use the Pet Store Business Analyst whenever a business requirement is added or changed in Confluence; reconcile the change with existing Jira stories before merging the requirement change.
 - Work on a personal branch created from the latest `develop`. Do not commit or push directly to `main` or `develop`; submit pull requests to `develop`.
-- Follow the Jira lifecycle in the delivery workflow skill: select ready stories by priority, create a child implementation task, record actual work, and hand off pushed PRs for review.
-- QA begins only from `QA Review`; record acceptance-criteria evidence and use the project's actual pass/fail statuses.
+- Follow the serial Jira lifecycle in the `pet-store-delivery-workflow` skill: select ready stories by priority, move to `In Progress`, set assignee and ETA, record actual work, mark `In Review` when DEV is complete, and hand off to QA.
+- QA begins only from `In Review`; record acceptance-criteria evidence, pass to `Done`, or fail to `Failed by QA` with a linked bug.
 - Review each PR using both the local diff and the GitHub browser view. The repository's required-review and branch-protection settings must be configured in GitHub; workflow files cannot enforce human approval by themselves.
 - A deployment change targets `main` from `develop`. The repository's branch protection is authoritative; local Git hooks are an additional safeguard, not a replacement.
 - Do not merge a pull request or resolve a Jira story until the required review and QA evidence are recorded.

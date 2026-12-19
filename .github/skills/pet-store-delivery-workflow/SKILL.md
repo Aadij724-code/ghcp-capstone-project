@@ -1,32 +1,45 @@
 ---
 name: pet-store-delivery-workflow
-description: Coordinate Jira story selection, implementation tasks and worklogs, pull-request review, and QA transitions for the Pet Store project.
+description: Serial Pet Store delivery flow (BA, DEV, QA, bug fix, retest, conclusion), the Jira status map, handoff contract, and who owns each Jira transition.
 ---
 
-# Pet Store delivery workflow
+# Pet Store serial delivery workflow
 
-## Jira context
+One story at a time, one agent at a time. The orchestrator runs these steps in order and never starts a step before the previous one has reported.
 
-- Resolve the Jira site and project from user-provided or local-only instructions; verify access before reading or writing issues.
-- Use the `pet-confluence-context` skill to read current Requirements, Architecture, and Implementation-plan pages, and the `pet-jira-context` skill to find/read related Jira stories. The local BRD file is a pointer, not a fallback source.
-- Before a Confluence edit, fetch the current full page, check space instructions and the HTML format guide, and use the latest snapshot token. Re-read to verify the result.
-- Read the project's valid issue types, priority and severity fields, and workflow statuses before transitioning or creating work.
-- Never guess an unavailable field, status, issue type, or permission.
+## Jira status map (project KAN, site from local-only instructions)
 
-## Implementation
+Every status below is a global transition in the KAN workflow. Re-check with `getTransitionsForJiraIssue` before the first transition; if a status is missing, stop and report it. To rename a status later, change only this table.
 
-1. Select the highest-priority unblocked ready Story from the project's backlog. Respect Jira's configured priority ordering and story dependencies.
-2. Read the Story and current Confluence Requirements page before changing code; read the architecture and plan pages when relevant.
-3. Transition the Story to the project's active status and create one implementation sub-task beneath it. If the workflow cannot express this, report the blocker instead of creating detached work.
-4. Work on a personal branch based on the latest `develop`.
-5. Log only actual time spent against the implementation sub-task. Never estimate time entries.
-6. Test, commit, push, and open a PR targeting `develop`; link the Jira Story.
-7. After the PR is pushed, hand it to the Senior Reviewer for a local-diff and GitHub-browser review. Do not merge.
+| Meaning | Jira status | Set by |
+| --- | --- | --- |
+| Ready backlog | `To Do` | BA |
+| DEV working | `In Progress` | DEV, when work starts |
+| DEV complete, ready for QA | `In Review` | DEV, after tests pass and the branch/PR is pushed |
+| QA passed, story closed | `Done` | QA only |
+| QA failed, bug raised | `Failed by QA` | QA only |
 
-## QA
+Bugs follow the same statuses. The project has no `Bug` issue type, so a bug is a `Task` with the label `bug` (use `Bug` if the project ever adds it).
 
-- Begin validation only when a Story enters `QA Review`.
-- Run relevant Maven and API automation, add repeatable synthetic-data automation where needed, and record exact evidence.
-- Transition a passing Story to the configured completed state only when every acceptance criterion is verified.
-- Transition a failing Story to the configured `Failed` state and record reproducible evidence. If no such status is configured, leave it in QA Review and report the limitation.
-- If the Jira or Confluence MCP resources are unavailable, stop and report the gap rather than using a stale repository BRD or switching sites.
+## Steps
+
+1. **BA** reads Confluence Requirements and Implementation-plan plus Jira, then creates or updates stories (`pet-story-authoring`). Output: ranked ready-story list.
+2. **Orchestrator** picks the story: highest priority first, then lowest key; skip stories with open blockers or status other than `To Do`. A request such as "which story is next?" is answered with this ranked list before anything starts.
+3. **DEV** moves the story to `In Progress`, sets assignee and ETA (`pet-jira-practices`), implements it (`spring-boot-rest-development`), runs `mvn -B -f backend/pom.xml verify`, pushes the branch, opens a PR to `develop`, logs actual work, and moves the story to `In Review` (DEV complete).
+4. **BA** syncs the Confluence Requirements and Implementation-plan pages (`pet-docs-sync`).
+5. **QA** tests only stories in `In Review` (`pet-api-testing`), recording each test case and result in Jira.
+6. **QA** decides: all acceptance criteria pass moves the story to `Done`; any failure moves it to `Failed by QA` and raises a linked bug (`pet-bug-reporting`).
+7. **DEV** fixes each open bug on the same branch, moves the bug to `In Review`, and QA retests the bug and the story. Pass closes the bug and the story; fail repeats this step. After 3 failed rounds, stop and ask the user.
+8. **BA** syncs the Confluence pages again, then the **orchestrator** concludes: story completed, test cases run with results, linked bugs, PR, docs updated.
+
+Nobody merges a PR. Merging stays with a human.
+
+## Handoff contract
+
+Every agent's final reply starts with one line in the format from the `pet-status-reporting` skill, followed by facts only: Jira keys, statuses actually read back from Jira, branch, commit, PR URL, exact commands and their results. Anything not verified is labeled `unverified`.
+
+## Rules
+
+- Read Confluence and Jira through the authenticated Atlassian MCP; if it is unavailable, stop and report the blocker.
+- Never guess a status, field value, or transition id; never fabricate worklogs, test results, or links.
+- Reread each Jira issue after changing it and report the actual status.
