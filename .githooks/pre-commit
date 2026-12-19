@@ -9,8 +9,19 @@ case "$branch" in
     ;;
 esac
 
-if git diff --cached --name-only -- docs/business-requirements.md | grep -q .; then
-  echo "Business requirements changed. Reconcile the BRD with Jira using the Pet Store Business Analyst before opening a PR." >&2
+if git diff --cached --name-only --diff-filter=d | grep -Eq '(^|/)(target|node_modules)/|(^|/)\.env$|\.playwright-mcp/'; then
+  echo "Build output, .env, or Playwright artifacts are staged. Unstage them." >&2
+  exit 1
+fi
+
+if git diff --cached -U0 | grep -E '^\+[^+]' | grep -Eiq '(ATATT[A-Za-z0-9]|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|api[_-]?token[ =:]+[A-Za-z0-9/+_-]{16,})'; then
+  echo "Possible secret in staged changes. Remove it before committing." >&2
+  exit 1
+fi
+
+if git diff --cached --name-only --diff-filter=d | grep -q '^backend/'; then
+  echo "Running backend tests before commit..." >&2
+  (cd backend && mvn -B -q test) || { echo "mvn test failed; commit blocked." >&2; exit 1; }
 fi
 
 exit 0

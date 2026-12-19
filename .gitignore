@@ -13,7 +13,8 @@ build/
 
 # IDE
 .idea/
-.vscode/
+.vscode/*
+!.vscode/mcp.json
 *.iml
 
 # OS
@@ -23,8 +24,4 @@ Thumbs.db
 # Logs
 *.log
 
-github-webhook-demo
-scripts
-confluence-docs
-docs
 Github Copilot Capstone (2).docx
