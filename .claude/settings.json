@@ -1,7 +1,7 @@
 {
   "version": 1,
   "hooks": {
-    "preToolUse": [
+    "PreToolUse": [
       {
         "type": "command",
         "powershell": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/hooks/review-before-commit.ps1",
