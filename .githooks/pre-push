@@ -1,0 +1,13 @@
+#!/bin/sh
+
+while read -r local_ref local_sha remote_ref remote_sha
+do
+  case "$local_ref" in
+    refs/heads/main|refs/heads/develop)
+      echo "Direct pushes of '$local_ref' are blocked. Use a pull request." >&2
+      exit 1
+      ;;
+  esac
+done
+
+exit 0
