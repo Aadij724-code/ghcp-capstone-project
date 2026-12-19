@@ -6,6 +6,13 @@ AI-powered SDLC workflow using Claude Code with Jira, Confluence, GitHub, and au
 
 ### 1. Set Environment Variables
 ```bash
+# Copy and edit .env file
+cp .env.example .env
+# Edit .env with your actual tokens
+```
+
+Or export manually:
+```bash
 export ATLASSIAN_EMAIL="your-email@example.com"
 export ATLASSIAN_API_TOKEN="your-atlassian-token"
 export GITHUB_PERSONAL_ACCESS_TOKEN="your-github-token"

@@ -16,7 +16,16 @@ Configured in `.vscode/mcp.json`:
 
 ## Environment Variables
 
-Set these before running:
+**Option 1: Using .env file (recommended)**
+```bash
+# Copy the example file
+cp .env.example .env
+
+# Edit .env with your actual tokens
+# Then Claude Code will load them automatically
+```
+
+**Option 2: Export in shell**
 ```bash
 export ATLASSIAN_EMAIL="your-email@example.com"
 export ATLASSIAN_API_TOKEN="your-atlassian-token"
