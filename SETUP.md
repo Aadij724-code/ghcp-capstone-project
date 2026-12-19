@@ -10,23 +10,30 @@ cp .env.example .env
 ### Edit .env with your tokens
 ```bash
 # .env file
-ATLASSIAN_EMAIL=your-actual-email@example.com
-ATLASSIAN_API_TOKEN=your-actual-atlassian-token
+CONFLUENCE_EMAIL=your-actual-email@example.com
+CONFLUENCE_API_TOKEN=your-actual-confluence-token
+CONFLUENCE_BASE_URL=https://your-org.atlassian.net
 GITHUB_PERSONAL_ACCESS_TOKEN=your-actual-github-token
 ```
 
 ### How to get tokens:
 
-**Atlassian API Token:**
+**Confluence/Atlassian API Token:**
 1. Go to https://id.atlassian.com/manage-profile/security/api-tokens
 2. Click "Create API token"
-3. Copy and paste into .env
+3. Copy and paste into .env as CONFLUENCE_API_TOKEN
 
 **GitHub Personal Access Token:**
 1. Go to https://github.com/settings/tokens
-2. Generate new token (classic)
-3. Select scopes: `repo`, `read:org`, `workflow`
-4. Copy and paste into .env
+2. Click "Generate new token" → "Generate new token (classic)"
+3. **Required scopes/permissions:**
+   - ✅ **repo** (Full control of private repositories)
+     - Includes: repo:status, repo_deployment, public_repo, repo:invite, security_events
+   - ✅ **workflow** (Update GitHub Action workflows)
+   - ✅ **read:org** (Read org and team membership)
+4. Set expiration (recommended: 90 days or No expiration for development)
+5. Click "Generate token"
+6. Copy and paste into .env as GITHUB_PERSONAL_ACCESS_TOKEN
 
 ## 2. Load Environment
 
@@ -34,8 +41,9 @@ Claude Code will automatically load `.env` file when it starts.
 
 **To verify variables are loaded:**
 ```bash
-echo $ATLASSIAN_EMAIL
-echo $ATLASSIAN_API_TOKEN
+echo $CONFLUENCE_EMAIL
+echo $CONFLUENCE_API_TOKEN
+echo $CONFLUENCE_BASE_URL
 echo $GITHUB_PERSONAL_ACCESS_TOKEN
 ```
 

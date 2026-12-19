@@ -13,8 +13,9 @@ cp .env.example .env
 
 Or export manually:
 ```bash
-export ATLASSIAN_EMAIL="your-email@example.com"
-export ATLASSIAN_API_TOKEN="your-atlassian-token"
+export CONFLUENCE_EMAIL="your-email@example.com"
+export CONFLUENCE_API_TOKEN="your-confluence-token"
+export CONFLUENCE_BASE_URL="https://your-org.atlassian.net"
 export GITHUB_PERSONAL_ACCESS_TOKEN="your-github-token"
 ```
 
