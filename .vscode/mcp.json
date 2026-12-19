@@ -1,22 +1,19 @@
 {
   "servers": {
     "atlassian": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@modelcontextprotocol/server-atlassian"
-      ],
+      "url": "https://mcp.atlassian.com/v2/mcp",
       "env": {
-        "ATLASSIAN_URL": "${env:CONFLUENCE_BASE_URL}",
-        "ATLASSIAN_EMAIL": "${env:CONFLUENCE_EMAIL}",
-        "ATLASSIAN_API_TOKEN": "${env:CONFLUENCE_API_TOKEN}"
+        "CONFLUENCE_EMAIL": "${env:CONFLUENCE_EMAIL}",
+        "CONFLUENCE_API_TOKEN": "${env:CONFLUENCE_API_TOKEN}",
+        "CONFLUENCE_BASE_URL": "${env:CONFLUENCE_BASE_URL}",
+        "JIRA_BASE_URL": "${env:JIRA_BASE_URL}"
       }
     },
     "playwright": {
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-playwright"
+        "@playwright/mcp"
       ]
     },
     "github": {
