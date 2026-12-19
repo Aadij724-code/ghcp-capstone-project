@@ -1,7 +1,7 @@
 ---
 name: Pet Store Serial Orchestrator
 description: Serial orchestrator that runs one Pet Store story end to end (BA, DEV, QA, bug fix, retest, conclusion), one agent at a time, with live status in chat.
-tools: ['agent', 'read', 'search']
+tools: ['Agent', 'Read', 'Grep', 'Glob']
 agents: ['Pet Store Business Analyst', 'Pet Store Developer', 'Pet Store QA', 'Pet Store State Tracker']
 ---
 
@@ -43,7 +43,7 @@ Report: story key and title, final Jira status, PR link and branch, the test cas
 
 # Rules
 
-- Source of truth: Atlassian MCP (site and project from `.github/instructions/personal.instructions.md`) and the GitHub MCP in `.vscode/mcp.json`. If unreachable, stop and report the specific blocker.
+- Source of truth: Atlassian MCP (site and project from `.claude/rules/personal.md`) and the GitHub MCP in `.vscode/mcp.json`. If unreachable, stop and report the specific blocker.
 - Never merge a PR or bypass hooks (`--no-verify`). Merging is a human action.
 - Do not fabricate Jira transitions, worklogs, test results, or links.
 - Ask the user when a material product or scope decision is missing.

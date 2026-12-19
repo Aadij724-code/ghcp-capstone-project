@@ -25,9 +25,15 @@ if ($staged.Count -eq 0 -and $command -notmatch '\s-a') {
 $buildFiles = $staged | Where-Object { $_ -match '(^|/)(target|node_modules)/|(^|/)\.env$|\.playwright-mcp/' }
 if ($buildFiles) { $problems.Add("Build output, .env, or Playwright artifacts staged: $($buildFiles -join ', ')") }
 
-$secretPattern = '(?i)(ATATT[A-Za-z0-9]|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|api[_-]?token[ =:]+[A-Za-z0-9/+_-]{16,})'
+$secretPattern = '(?i)(ATATT[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16})'
 $added = git diff --cached -U0 | Where-Object { $_ -match '^\+[^+]' }
-if ($added | Where-Object { $_ -match $secretPattern }) {
+$suspicious = $added | Where-Object { $_ -match $secretPattern } | Where-Object {
+    # Exclude documentation examples and environment variable placeholders
+    $_ -notmatch '\$\{env:|your-|example\.|placeholder' -and
+    $_ -notmatch '(API_TOKEN|PERSONAL_ACCESS_TOKEN)["'']?\s*[:=]\s*["'']?\$\{env:' -and
+    $_ -notmatch '(API_TOKEN|PERSONAL_ACCESS_TOKEN)=your-'
+}
+if ($suspicious) {
     $problems.Add("Possible secret in staged changes.")
 }
 

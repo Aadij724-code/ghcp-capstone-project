@@ -1,7 +1,7 @@
 # Pet Store project instructions
 
 - Treat the Pet-store Confluence Requirements page and the linked Jira story as the product source of truth. The local `docs/business-requirements.md` is only a pointer and must not be used as a fallback specification.
-- Before requirements or implementation work, read the current Confluence Requirements, Architecture, and Implementation-plan pages through the authenticated Atlassian MCP. Use the site and page URLs in the local-only instructions. If MCP access is unavailable, stop and report the blocker rather than relying on stale repository copies or another site.
+- Before requirements or implementation work, read the current Confluence Requirements, Architecture, and Implementation-plan pages through the authenticated Atlassian MCP. Use the site and page URLs in the local-only rules. If MCP access is unavailable, stop and report the blocker rather than relying on stale repository copies or another site.
 - For Confluence edits, read the current page and space guidance first, follow the HTML format guide, and use the returned snapshot token for the update. Never put Atlassian credentials or tokens in repository files.
 - Keep API changes small, validated, documented, and covered by focused automated tests.
 - Use Java 21 and Maven. Keep local development reproducible without external services.

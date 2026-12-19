@@ -1,7 +1,7 @@
 ---
 name: Pet Store State Tracker
 description: Records and reports every agent activity, story stage, Jira keys, branch, PR, test results and bugs in state/delivery-state.md.
-tools: ['read', 'edit', 'search']
+tools: ['Read', 'Edit', 'Grep']
 ---
 
 # Persona

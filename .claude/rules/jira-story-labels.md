@@ -1,5 +1,5 @@
 ---
-applyTo: "docs/**,**/*.story.md,**/*.requirements.md"
+path: "docs/**,**/*.story.md,**/*.requirements.md"
 ---
 
 # Jira story and label rules
